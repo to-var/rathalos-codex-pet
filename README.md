@@ -10,6 +10,64 @@ A compact red-and-black fire wyvern pet for Codex, inspired by Rathalos and rede
 - `qa/contact-sheet.png` - contact sheet for quick visual review
 - `qa/previews/*.gif` - animated previews for each state
 
+## Install From GitHub
+
+OpenAI's hatch-pet package contract installs custom pets under `${CODEX_HOME:-$HOME/.codex}/pets/<pet-id>/` with two files side by side:
+
+```text
+pet.json
+spritesheet.webp
+```
+
+To install this pet from a GitHub checkout, clone the repository, copy the final spritesheet into the Codex pets folder, and add the manifest.
+
+Windows PowerShell:
+
+```powershell
+git clone <repo-url> rathalos-codex-pet
+cd rathalos-codex-pet
+
+$petDir = Join-Path $env:USERPROFILE ".codex\pets\rathalos"
+New-Item -ItemType Directory -Force -Path $petDir | Out-Null
+Copy-Item .\final\spritesheet.webp (Join-Path $petDir "spritesheet.webp") -Force
+
+@'
+{
+  "id": "rathalos",
+  "displayName": "Rathalos",
+  "description": "A compact red-and-black fire wyvern pet inspired by Rathalos, redesigned as a friendly Codex companion.",
+  "spritesheetPath": "spritesheet.webp"
+}
+'@ | ForEach-Object {
+  [System.IO.File]::WriteAllText(
+    (Join-Path $petDir "pet.json"),
+    $_,
+    [System.Text.UTF8Encoding]::new($false)
+  )
+}
+```
+
+macOS or Linux:
+
+```bash
+git clone <repo-url> rathalos-codex-pet
+cd rathalos-codex-pet
+
+pet_dir="${CODEX_HOME:-$HOME/.codex}/pets/rathalos"
+mkdir -p "$pet_dir"
+cp final/spritesheet.webp "$pet_dir/spritesheet.webp"
+cat > "$pet_dir/pet.json" <<'JSON'
+{
+  "id": "rathalos",
+  "displayName": "Rathalos",
+  "description": "A compact red-and-black fire wyvern pet inspired by Rathalos, redesigned as a friendly Codex companion.",
+  "spritesheetPath": "spritesheet.webp"
+}
+JSON
+```
+
+After installing, open Codex and refresh custom pets from `Settings > Appearance > Pets`, then select `Rathalos`. You can also wake the selected pet in a Codex session with `/pet`.
+
 ## Spritesheet Layout
 
 The atlas is arranged as an 8 column by 9 row grid.
