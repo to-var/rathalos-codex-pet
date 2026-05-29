@@ -1,0 +1,9 @@
+{
+    "ok":  true,
+    "run_dir":  "C:\\Users\\jotaR\\.codex\\pet-runs\\rathalos",
+    "spritesheet":  "C:\\Users\\jotaR\\.codex\\pet-runs\\rathalos\\final\\spritesheet.webp",
+    "validation":  "C:\\Users\\jotaR\\.codex\\pet-runs\\rathalos\\final\\validation.json",
+    "contact_sheet":  "C:\\Users\\jotaR\\.codex\\pet-runs\\rathalos\\qa\\contact-sheet.png",
+    "review":  "C:\\Users\\jotaR\\.codex\\pet-runs\\rathalos\\qa\\review.json",
+    "package":  "C:\\Users\\jotaR\\.codex\\pets\\rathalos"
+}
